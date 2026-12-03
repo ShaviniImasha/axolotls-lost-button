@@ -15,6 +15,8 @@ const raws = import.meta.glob('../assets/svg/**/*.svg', {
   import: 'default',
 }) as Record<string, string>;
 
+const normalizePath = (path: string): string => path.replaceAll('\\', '/');
+
 
 const groupOf = new Map<AssetName, AssetGroup>();
 for (const group of Object.keys(ASSET_GROUPS) as AssetGroup[]) {
@@ -23,19 +25,27 @@ for (const group of Object.keys(ASSET_GROUPS) as AssetGroup[]) {
 
 const keyFor = (name: AssetName) => `../assets/svg/${groupOf.get(name)}/${name}.svg`;
 
+function assetValue<T>(assets: Record<string, T>, name: AssetName): T | undefined {
+  const exactKey = keyFor(name);
+  if (assets[exactKey] !== undefined) return assets[exactKey];
+
+  const normalizedKey = normalizePath(exactKey);
+  return Object.entries(assets).find(([path]) => normalizePath(path) === normalizedKey)?.[1];
+}
+
 export function isAssetName(name: unknown): name is AssetName {
-  return typeof name === 'string' && groupOf.has(name as AssetName) && Boolean(urls[keyFor(name as AssetName)]);
+  return typeof name === 'string' && groupOf.has(name as AssetName) && Boolean(assetValue(urls, name as AssetName));
 }
 
 export function assetUrl(name: AssetName | string | null | undefined): string {
   const safeName: AssetName = isAssetName(name) ? name : 'axolotl-happy';
-  const url = urls[keyFor(safeName)];
+  const url = assetValue(urls, safeName);
   if (!url) throw new Error(`Missing bundled asset: ${safeName}`);
   return url;
 }
 
 export function assetSvg(name: AssetName): string {
-  const svg = raws[keyFor(name)];
+  const svg = assetValue(raws, name);
   if (!svg) throw new Error(`Unknown asset: ${name}`);
   return svg;
 }
