@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 
 export function createStarRating(earned: number, total = 3, size = 48): HTMLDivElement {
   const row = document.createElement('div');

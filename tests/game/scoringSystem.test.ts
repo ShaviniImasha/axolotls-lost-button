@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DIFFICULTY_MULTIPLIERS, ScoringSystem, SCORE_VALUES } from '../../src/game/scoringSystem';
+import { DIFFICULTY_MULTIPLIERS, ScoringSystem, SCORE_VALUES } from '../../frontend/src/game/scoringSystem';
 
 describe('ScoringSystem', () => {
   it('initializes with 0 or provided score and enforces minimum 0', () => {

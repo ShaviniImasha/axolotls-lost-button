@@ -1,4 +1,4 @@
-import { ASSET_GROUPS, loadAssetImage, type AssetName } from './assets';
+import { ASSET_GROUPS, loadAssetImage, type AssetName } from './data/assetRegistry';
 import { authService, formatAuthError } from './services/authService';
 import { audioService } from './services/audioService';
 import { gameController, type ControllerState } from './game/gameController';

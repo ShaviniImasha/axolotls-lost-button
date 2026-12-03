@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import type { AdventureLevelDefinition, ClueDefinition } from '../game/levelManager';
 import { ArrowDown, ArrowRight, ArrowUp, Crown, Fish, KeyRound, ScrollText } from 'lucide';
 import { lucideIcon } from './lucideIcon';

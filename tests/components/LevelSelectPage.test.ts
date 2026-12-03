@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderLevelSelectPage } from '../../src/components/LevelSelectPage';
+import { renderLevelSelectPage } from '../../frontend/src/components/LevelSelectPage';
 
 describe('pond selection page', () => {
   it('shows three ponds with Easy, Medium, and Hard options for each', () => {

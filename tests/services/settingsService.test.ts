@@ -30,7 +30,7 @@ describe('SettingsService', () => {
   });
 
   it('initializes with default settings', async () => {
-    const { settingsService } = await import('../../src/services/settingsService');
+    const { settingsService } = await import('../../frontend/src/services/settingsService');
     settingsService.resetToDefaults();
     const settings = settingsService.getSettings();
     expect(settings.soundEffects).toBe(true);
@@ -40,7 +40,7 @@ describe('SettingsService', () => {
   });
 
   it('toggles settings correctly and persists', async () => {
-    const { settingsService } = await import('../../src/services/settingsService');
+    const { settingsService } = await import('../../frontend/src/services/settingsService');
     const result = settingsService.toggle('reducedMotion');
     expect(result).toBe(true);
     expect(settingsService.get('reducedMotion')).toBe(true);
@@ -52,7 +52,7 @@ describe('SettingsService', () => {
   });
 
   it('resets to defaults when requested', async () => {
-    const { settingsService } = await import('../../src/services/settingsService');
+    const { settingsService } = await import('../../frontend/src/services/settingsService');
     settingsService.set('ambientBubbles', false);
     settingsService.set('soundEffects', false);
     expect(settingsService.get('ambientBubbles')).toBe(false);

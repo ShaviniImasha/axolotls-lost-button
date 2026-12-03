@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import type { PlayerProfileData } from '../services/authService';
 import { renderSharedNav } from './sharedNav';
 
@@ -55,7 +55,7 @@ export function renderProfileScreen(props: ProfileScreenProps): string {
           <!-- Playful Hero Passport -->
           <div class="profile-hero-bubble">
             <div class="profile-avatar-cushion">
-              <img src="${assetUrl(player.avatar || 'axolotl-happy')}" alt="${player.name}" class="profile-cute-avatar">
+              <img src="${assetUrl(player.avatar)}" alt="${player.name}" class="profile-cute-avatar">
               <span class="pip-snack-badge" title="Pip's Snack Buddy!"></span>
             </div>
 

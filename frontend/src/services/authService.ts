@@ -13,7 +13,7 @@ import {
   type User,
 } from 'firebase/auth';
 import { auth, googleProvider, isFirebaseConfigured, getFirebaseConfigStatus } from '../firebase/config';
-import type { AssetName } from '../assets';
+import type { AssetName } from '../data/assetRegistry';
 import { getAllLevels, type LevelId } from '../game/levelManager';
 import { firestoreService } from './firestoreService';
 

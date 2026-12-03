@@ -1,4 +1,4 @@
-import type { AssetName } from '../assets';
+import type { AssetName } from '../data/assetRegistry';
 import {
   getAllLevels,
   type AdventureLevelDefinition,

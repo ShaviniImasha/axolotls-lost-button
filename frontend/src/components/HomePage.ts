@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import type { PlayerProfileData } from '../services/authService';
 import { ADVENTURE_LEVELS, REALMS, type Difficulty, type LevelId, type RealmId } from '../game/levelManager';
 

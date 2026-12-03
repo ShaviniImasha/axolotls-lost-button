@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchFishPuzzle, FISH_API_URL } from '../../src/api/fishApi';
+import { fetchFishPuzzle, FISH_API_URL } from '../../frontend/src/api/fishApi';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -9,9 +9,8 @@ describe('Fish Game API', () => {
   it('uses the documented endpoint and returns the puzzle image and fish answer', async () => {
     const fetch = vi.fn().mockResolvedValue(new Response(
       JSON.stringify({
-        question: 'https://www.sanfoh.com/uob/fish/data/puzzle.png',
-        fish: 4,
-        chest: 2,
+        imageUrl: 'https://www.sanfoh.com/uob/fish/data/puzzle.png',
+        solution: 4,
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } },
     ));
@@ -28,7 +27,7 @@ describe('Fish Game API', () => {
 
   it('rejects invalid puzzle responses without inventing fallback puzzles', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(
-      JSON.stringify({ question: 'not-an-image-url', fish: 4 }),
+      JSON.stringify({ imageUrl: 'not-an-image-url', solution: 4 }),
       { status: 200 },
     )));
 

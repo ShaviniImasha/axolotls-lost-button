@@ -1,4 +1,60 @@
-# Axolotl’s Lost Button
+# Axolotl's Lost Button
+
+This repository is a small monorepo containing the browser game frontend and its Node/Express backend.
+
+## Architecture
+
+```text
+frontend/   Vite + TypeScript client, Firebase client integration, game UI and game state
+backend/    Node + Express API, Firebase Admin integration and external fish-puzzle integration
+shared/     Cross-boundary contracts only
+```
+
+The frontend communicates with the backend through `/api`. Only the backend calls the external fish-puzzle service. Frontend assets are stored under `frontend/src/assets/svg`; asset registry code and static names are under `frontend/src/data`.
+
+## Installation
+
+From the repository root:
+
+```bash
+npm install
+```
+
+Create local environment files from [`frontend/.env.example`](frontend/.env.example) and [`backend/.env.example`](backend/.env.example). Do not commit `.env` files.
+
+## Development
+
+Run both applications:
+
+```bash
+npm run dev
+```
+
+The frontend runs on Vite's default port (`5173`) and the backend runs on port `3001`.
+
+Run either package separately:
+
+```bash
+npm run dev --workspace frontend
+npm run dev --workspace backend
+```
+
+## Build and start
+
+```bash
+npm run build
+npm start
+```
+
+Build output is generated only in `frontend/dist`. It is ignored by Git. The backend is started from `backend/src/server.ts` and does not copy frontend files.
+
+## Verification
+
+```bash
+npm run build --workspace frontend
+npm run build --workspace backend
+npx vitest run
+```
 
 A cute, cozy, interactive underwater puzzle adventure game built with HTML, CSS, TypeScript, Express.js, Firebase Authentication, Firestore Database, and the live Marc Conrad Fish Game API.
 

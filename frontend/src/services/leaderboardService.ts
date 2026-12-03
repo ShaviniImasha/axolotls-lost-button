@@ -1,6 +1,6 @@
 import { collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../firebase/config';
-import type { AssetName } from '../assets';
+import type { AssetName } from '../data/assetRegistry';
 import { getAllLevels, type Difficulty, type LevelId } from '../game/levelManager';
 import type { PlayerProfileData } from './authService';
 

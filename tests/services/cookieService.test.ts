@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { CookieService } from '../../src/services/cookieService';
+import { CookieService } from '../../frontend/src/services/cookieService';
 
 describe('CookieService', () => {
   let cookieService: CookieService;

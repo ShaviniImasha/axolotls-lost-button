@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import type { AdventureLevelDefinition } from '../game/levelManager';
 
 export interface LevelCompleteScreenProps {

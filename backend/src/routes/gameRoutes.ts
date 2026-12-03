@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { authenticateToken, type AuthenticatedRequest } from '../middleware/authenticationMiddleware';
+import { GameModel } from '../models/GameModel';
 
 export const gameRoutes = Router();
 
@@ -19,7 +19,7 @@ gameRoutes.post('/session/validate-chest', (req, res) => {
     res.status(400).json({ error: 'Invalid code format' });
     return;
   }
-  const isMatch = code.every((digit, idx) => digit === targetCode[idx]);
+  const isMatch = GameModel.validateChestUnlock(targetCode, code);
   res.json({
     success: isMatch,
     message: isMatch ? 'Click! The chest pops open!' : 'The dials shudder and lock firm. Keep looking for clues!',

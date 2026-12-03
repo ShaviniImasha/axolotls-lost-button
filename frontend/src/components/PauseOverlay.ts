@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import { House, Pause, Play, Volume2, VolumeX } from 'lucide';
 import { lucideIcon } from './lucideIcon';
 

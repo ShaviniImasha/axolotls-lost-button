@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import { ADVENTURE_LEVELS, REALMS, type Difficulty, type LevelId } from '../game/levelManager';
 import { renderSharedNav } from './sharedNav';
 

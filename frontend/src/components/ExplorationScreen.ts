@@ -1,5 +1,5 @@
-import { assetUrl } from '../assets';
-import type { AssetName } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
+import type { AssetName } from '../data/assetRegistry';
 import type { AdventureLevelDefinition } from '../game/levelManager';
 import type { LevelHiddenObject } from '../game/hiddenObjectManager';
 import { lucideIcon } from './lucideIcon';

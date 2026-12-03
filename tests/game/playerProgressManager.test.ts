@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { migrateSavedProgress } from '../../src/game/playerProgressManager';
-import type { LevelId } from '../../src/game/levelManager';
+import { migrateSavedProgress } from '../../frontend/src/game/playerProgressManager';
+import type { LevelId } from '../../frontend/src/game/levelManager';
 
 describe('saved player progress migration', () => {
   it('maps legacy levels to the matching realm-difficulty IDs and initializes all nine records', () => {

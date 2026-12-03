@@ -1,9 +1,9 @@
-import type { AssetName } from '../assets';
+import type { AssetName } from '../data/assetRegistry';
 import type { SoundEffect } from '../services/audioService';
+import { REALM_CODES } from '../../../shared/levelCatalog';
+import type { Difficulty, LevelId, RealmId } from '../../../shared/levelTypes';
 
-export type RealmId = 'pond' | 'coral' | 'cave';
-export type Difficulty = 'easy' | 'medium' | 'hard';
-export type LevelId = `${RealmId}-${Difficulty}`;
+export type { Difficulty, LevelId, RealmId } from '../../../shared/levelTypes';
 export type HiddenObjectType = 'pearl' | 'shell' | 'starfish' | 'bottle' | 'key' | 'treasure' | 'clue';
 export type ObjectPlacement = 'obvious' | 'partly-tucked-away' | 'well-hidden';
 export type ChestCodeComplexity = 'direct' | 'encoded' | 'tricky';
@@ -149,12 +149,6 @@ export const DIFFICULTY_SETTINGS: Record<Difficulty, DifficultySettings> = {
 
 const REALM_ORDER: RealmId[] = ['pond', 'coral', 'cave'];
 const DIFFICULTY_ORDER: Difficulty[] = ['easy', 'medium', 'hard'];
-const REALM_CODES: Record<RealmId, [number, number, number]> = {
-  pond: [3, 5, 2],
-  coral: [7, 1, 9],
-  cave: [4, 8, 6],
-};
-
 export function buildLevelId(realmId: RealmId, difficulty: Difficulty): LevelId {
   return `${realmId}-${difficulty}`;
 }

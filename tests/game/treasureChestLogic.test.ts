@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { TreasureChestLogic } from '../../src/game/treasureChestLogic';
-import { getLevel } from '../../src/game/levelManager';
+import { TreasureChestLogic } from '../../frontend/src/game/treasureChestLogic';
+import { getLevel } from '../../frontend/src/game/levelManager';
 
 describe('TreasureChestLogic', () => {
   it('manages combination dials and checks unlock condition', () => {

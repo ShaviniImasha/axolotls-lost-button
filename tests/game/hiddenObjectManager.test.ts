@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HiddenObjectManager, LEVEL_OBJECTS } from '../../src/game/hiddenObjectManager';
+import { HiddenObjectManager, LEVEL_OBJECTS } from '../../frontend/src/game/hiddenObjectManager';
 
 describe('HiddenObjectManager', () => {
   it('creates difficulty-specific object counts for each realm', () => {

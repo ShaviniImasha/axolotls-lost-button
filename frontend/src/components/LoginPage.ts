@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import { renderSharedNav } from './sharedNav';
 
 export interface LoginPageProps {

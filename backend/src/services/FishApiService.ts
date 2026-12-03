@@ -1,3 +1,5 @@
+import { ENV } from '../config/environment';
+
 export interface FishPuzzleData {
   imageUrl: string;
   solution: number;
@@ -5,7 +7,7 @@ export interface FishPuzzleData {
 
 export class FishApiService {
   private static instance: FishApiService;
-  private readonly apiUrl = 'https://marcconrad.com/uob/fish/api.php?out=json&base64=yes';
+  private readonly apiUrl = ENV.FISH_API_URL;
 
   private constructor() {}
 
@@ -19,11 +21,16 @@ export class FishApiService {
   
   public async fetchPuzzle(): Promise<FishPuzzleData> {
     try {
+      if (!this.apiUrl) throw new Error('FISH_API_URL is not configured');
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 6000);
 
-      const response = await fetch(this.apiUrl, { signal: controller.signal });
-      clearTimeout(timeout);
+      let response: Response;
+      try {
+        response = await fetch(this.apiUrl, { signal: controller.signal });
+      } finally {
+        clearTimeout(timeout);
+      }
 
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);

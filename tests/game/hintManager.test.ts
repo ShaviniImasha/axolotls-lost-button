@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HintManager } from '../../src/game/hintManager';
+import { HintManager } from '../../frontend/src/game/hintManager';
 
 describe('HintManager', () => {
   it('respects maximum hints and provides object coordinates', () => {

@@ -9,7 +9,7 @@ import {
   getRequiredLevelToUnlock,
   isLevelUnlockedByRules,
   parseLevelId,
-} from '../../src/game/levelManager';
+} from '../../frontend/src/game/levelManager';
 
 describe('realm and difficulty levels', () => {
   it('builds and parses valid IDs and rejects invalid IDs', () => {

@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import type { PuzzleState } from '../game/puzzleManager';
 import { ArrowRight, CircleCheck, CircleX, RotateCw } from 'lucide';
 import { lucideIcon } from './lucideIcon';

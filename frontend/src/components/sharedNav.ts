@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 
 export interface SharedNavProps {
   backAction?: string;
@@ -87,7 +87,7 @@ export function renderSharedNav(props: SharedNavProps): string {
           playerName
             ? `
           <div class="unav-player-chip" title="Player: ${playerName}">
-            <img src="${assetUrl(playerAvatar as any)}" alt="Avatar" class="unav-avatar">
+            <img src="${assetUrl(playerAvatar)}" alt="Avatar" class="unav-avatar">
             <div class="unav-player-info">
               <small>POND PAL</small>
               <strong>${playerName}</strong>

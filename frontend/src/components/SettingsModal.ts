@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import type { GameSettings } from '../services/settingsService';
 
 export interface SettingsModalProps {

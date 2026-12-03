@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('../../src/firebase/config', () => ({
+vi.mock('../../frontend/src/firebase/config', () => ({
   db: null,
   isFirebaseConfigured: false,
   getFirebaseConfigStatus: () => ({ isConfigured: false, missingKeys: [] }),
 }));
 
-import { FirestoreService } from '../../src/services/firestoreService';
+import { FirestoreService } from '../../frontend/src/services/firestoreService';
 
 const storage = new Map<string, string>();
 

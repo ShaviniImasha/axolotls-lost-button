@@ -1,4 +1,4 @@
-import { assetUrl } from '../assets';
+import { assetUrl } from '../data/assetRegistry';
 import type { RankedLeaderboardEntry } from '../services/leaderboardService';
 import type { LeaderboardDifficulty } from '../services/leaderboardService';
 import { renderSharedNav } from './sharedNav';
@@ -87,7 +87,7 @@ export function renderLeaderboardScreen(props: LeaderboardScreenProps): string {
                         : `#${player.rank}`}
                     </span>
                     <span class="leaderboard-avatar">
-                      <img src="${assetUrl(player.avatar || 'axolotl-happy')}" alt="${player.name}">
+                      <img src="${assetUrl(player.avatar)}" alt="${player.name}">
                     </span>
                     <span class="leaderboard-name">
                       <strong>${escapeHtml(player.name)}</strong>

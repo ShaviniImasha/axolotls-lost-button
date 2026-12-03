@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { authenticateToken, type AuthenticatedRequest } from '../middleware/authenticationMiddleware';
+import { ScoreModel } from '../models/ScoreModel';
 
 export const scoreRoutes = Router();
 
@@ -8,7 +9,7 @@ scoreRoutes.post('/submit', authenticateToken, (req: AuthenticatedRequest, res) 
   res.json({
     success: true,
     userId: req.user?.uid,
-    recordedScore: score,
+    recordedScore: ScoreModel.calculateFinalScore(score, 1),
     levelId,
     pearls,
     timestamp: new Date().toISOString(),

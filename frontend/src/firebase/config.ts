@@ -9,13 +9,13 @@ export interface FirebaseConfigStatus {
 }
 
 export const firebaseConfig = {
-  apiKey: import.meta.env?.VITE_FIREBASE_API_KEY || 'AIzaSyBhMTtbNbDhFPjZw0CCfq_Cwhcq4lbtL50',
-  authDomain: import.meta.env?.VITE_FIREBASE_AUTH_DOMAIN || 'axolotl-lost-button.firebaseapp.com',
-  projectId: import.meta.env?.VITE_FIREBASE_PROJECT_ID || 'axolotl-lost-button',
-  storageBucket: import.meta.env?.VITE_FIREBASE_STORAGE_BUCKET || 'axolotl-lost-button.firebasestorage.app',
-  messagingSenderId: import.meta.env?.VITE_FIREBASE_MESSAGING_SENDER_ID || '705356865961',
-  appId: import.meta.env?.VITE_FIREBASE_APP_ID || '1:705356865961:web:9a6bcdd0d886108a0ea4b8',
-  measurementId: import.meta.env?.VITE_FIREBASE_MEASUREMENT_ID || 'G-DRFS65XMYE',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 const requiredKeys = ['apiKey', 'authDomain', 'projectId', 'appId'] as const;

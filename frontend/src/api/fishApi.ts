@@ -1,6 +1,9 @@
-export const FISH_API_URL = 'https://marcconrad.com/uob/fish/api.php?out=json&base64=yes';
+const backendApiUrl = import.meta.env.VITE_API_URL?.replace(/\/$/, '');
+export const FISH_API_URL = backendApiUrl
+  ? `${backendApiUrl}/puzzles/challenge`
+  : '/api/puzzles/challenge';
 
-export interface FishPuzzle { imageUrl: string; solution: number; }
+export interface FishPuzzle { imageUrl: string; solution: number; options?: number[]; }
 export type FishApiErrorKind = 'connection' | 'invalid-response';
 
 export class FishApiError extends Error {
@@ -13,7 +16,7 @@ export class FishApiError extends Error {
 function parsePuzzle(payload: unknown): FishPuzzle {
   if (!payload || typeof payload !== 'object') throw new FishApiError('The puzzle service returned an unexpected response.', 'invalid-response');
   const value = payload as Record<string, unknown>;
-  const question = value.question;
+  const question = value.imageUrl ?? value.question;
   const solution = value.fish ?? value.solution;
   if (typeof question !== 'string' || !Number.isInteger(solution) || Number(solution) < 0 || Number(solution) > 9) {
     throw new FishApiError('The puzzle service returned an incomplete puzzle.', 'invalid-response');

@@ -13,7 +13,7 @@ import {
 import { db, isFirebaseConfigured } from '../firebase/config';
 import type { PlayerProfileData } from './authService';
 import { getAllLevels, type LevelId } from '../game/levelManager';
-import type { AssetName } from '../assets';
+import type { AssetName } from '../data/assetRegistry';
 
 export interface PlayerDoc {
   userId: string;
