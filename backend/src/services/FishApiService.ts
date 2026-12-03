@@ -16,9 +16,7 @@ export class FishApiService {
     return FishApiService.instance;
   }
 
-  /**
-   * Fetch a math riddle puzzle from the external Fish API
-   */
+  
   public async fetchPuzzle(): Promise<FishPuzzleData> {
     try {
       const controller = new AbortController();
