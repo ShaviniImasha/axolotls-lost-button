@@ -2,6 +2,7 @@ const backendApiUrl = import.meta.env.VITE_API_URL?.replace(/\/$/, '');
 export const FISH_API_URL = backendApiUrl
   ? `${backendApiUrl}/puzzles/challenge`
   : '/api/puzzles/challenge';
+export const DIRECT_FISH_API_URL = 'https://marcconrad.com/uob/fish/api.php?out=json&base64=yes';
 
 export interface FishPuzzle { imageUrl: string; solution: number; options?: number[]; }
 export type FishApiErrorKind = 'connection' | 'invalid-response';
@@ -32,9 +33,26 @@ function parsePuzzle(payload: unknown): FishPuzzle {
 }
 
 export async function fetchFishPuzzle(signal?: AbortSignal): Promise<FishPuzzle> {
+  try {
+    return await fetchPuzzleFrom(FISH_API_URL, signal);
+  } catch (primaryError) {
+    if (primaryError instanceof DOMException && primaryError.name === 'AbortError') throw primaryError;
+    if (FISH_API_URL === DIRECT_FISH_API_URL) throw primaryError;
+
+    try {
+      return await fetchPuzzleFrom(DIRECT_FISH_API_URL, signal);
+    } catch (fallbackError) {
+      if (fallbackError instanceof DOMException && fallbackError.name === 'AbortError') throw fallbackError;
+      throw primaryError instanceof FishApiError ? primaryError : new FishApiError('Could not connect to the Fish Puzzle service.', 'connection');
+    }
+  }
+}
+
+async function fetchPuzzleFrom(url: string, signal?: AbortSignal): Promise<FishPuzzle> {
   let response: Response;
-  try { response = await fetch(FISH_API_URL, { headers: { Accept: 'application/json' }, signal }); }
-  catch (error) {
+  try {
+    response = await fetch(url, { headers: { Accept: 'application/json' }, signal });
+  } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') throw error;
     throw new FishApiError('Could not connect to the Fish Puzzle service.', 'connection');
   }
